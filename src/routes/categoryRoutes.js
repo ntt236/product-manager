@@ -9,9 +9,9 @@ const {
 
 const router = express.Router();
 
-// Public / Authenticated read routes: all authenticated users (admin, manager, user) can view categories
-router.get('/', authenticateToken, CategoryController.getAll);
-router.get('/:id', authenticateToken, idParamValidator, CategoryController.getById);
+// Public read routes: guests and authenticated users can view categories for storefront navigation
+router.get('/', CategoryController.getAll);
+router.get('/:id', idParamValidator, CategoryController.getById);
 
 // Write routes: admin and manager can create/update; admin can delete
 router.post(
